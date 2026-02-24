@@ -3,22 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #0a0a0a;
-  --background: #fafafa;
-  --card: #ffffff;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --touch-min: 44px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground: #fafafa;
-    --background: #0a0a0a;
-    --card: #18181b;
-    --muted: #a1a1aa;
-    --border: #27272a;
-  }
+  --foreground: #1A1918;
+  --background: #F5F4F1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,7 +23,6 @@ body {
   min-height: 100dvh;
 }
 
-/* Safe area for bottom nav */
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
