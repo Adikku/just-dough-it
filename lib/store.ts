@@ -8,7 +8,7 @@ import type { ActivePlan, Difficulty } from "./types";
 const STORAGE_KEY = "just-dough-it-store";
 
 const safeStorage = {
-  getItem: (key: string) =>
+  getItem: (key: string): string | null =>
     typeof window !== "undefined" ? localStorage.getItem(key) : null,
   setItem: (key: string, value: string) => {
     if (typeof window !== "undefined") localStorage.setItem(key, value);
@@ -17,6 +17,8 @@ const safeStorage = {
     if (typeof window !== "undefined") localStorage.removeItem(key);
   },
 };
+
+type SafeStorage = typeof safeStorage;
 
 export interface AppState {
   isAuthenticated: boolean;
@@ -148,11 +150,7 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: STORAGE_KEY,
-      storage: {
-        getItem: safeStorage.getItem,
-        setItem: safeStorage.setItem,
-        removeItem: safeStorage.removeItem,
-      },
+      storage: safeStorage as any,
     }
   )
 );
